@@ -222,10 +222,7 @@
   ];
   // 程序生成的演示片源（随站点一起发布，不依赖外部视频地址）
   var SAMPLE_VIDEOS = [
-    'assets/video/clip1.mp4',
-    'assets/video/clip2.mp4',
-    'assets/video/clip3.mp4',
-    'assets/video/clip4.mp4'
+    'assets/video/clip.mp4'
   ];
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
   function episodes(v, sid) {
@@ -318,9 +315,11 @@
   /* ---------------- 首页编排 ---------------- */
   var heroPool = query({ by: 'hits_month' }).filter(function (v) { return v.type === 2 || v.type === 3 || v.type === 1; });
   var HERO = [];
-  [2, 2, 3, 1, 2, 3, 2, 1, 3, 2].forEach(function (t) {
+  [2, 2, 3, 1, 2, 3, 2, 1, 3, 2, 1, 3].forEach(function (t) {
     for (var i = 0; i < heroPool.length; i++) { var v = heroPool[i]; if (v.type === t && HERO.indexOf(v) < 0) { HERO.push(v); break; } }
   });
+  // 轮播图 assets/img/1.jpg ~ 12.jpg 按顺序对应轮播影片，同时作为该片详情页的封面
+  HERO.forEach(function (v, i) { v.cover = 'assets/img/' + (i % 12 + 1) + '.jpg'; });
 
   /* ---------------- 直播频道 ---------------- */
   var LIVE_GROUPS = [

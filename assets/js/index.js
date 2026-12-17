@@ -18,8 +18,10 @@
   /* ---------- 轮播 ---------- */
   function heroHTML() {
     var list = XH.hero;
+    // 轮播图取 v.cover（data.js 中分配，竖图：模糊放大做背景、原图居中完整显示）
     var slides = list.map(function (v) {
-      return '<div class="hero-slide"><picture><source media="(max-width: 767px)" srcset="' + U.Art.get(v, 'm') + '"><img src="' + U.Art.get(v, 'h') + '" alt="' + esc(v.title) + '" draggable="false"></picture><a class="hero-link" href="' + url.detail(v.id) + '" title="' + esc(v.title) + '" draggable="false"></a></div>';
+      var img = v.cover || U.Art.get(v, 'h');
+      return '<div class="hero-slide hero-photo"><div class="hero-bg" style="background-image:url(' + img + ')"></div><img src="' + img + '" alt="' + esc(v.title) + '" draggable="false"><a class="hero-link" href="' + url.detail(v.id) + '" title="' + esc(v.title) + '" draggable="false"></a></div>';
     }).join('');
     var navs = list.map(function (v) {
       return '<li><a href="' + url.detail(v.id) + '" draggable="false"><span class="t">' + esc(v.title) + '</span><span class="s">' + esc(v.blurb) + '</span></a></li>';

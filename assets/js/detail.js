@@ -63,9 +63,10 @@
   }
 
   var rate = myRate();
+  var cover = v.cover || U.Art.get(v, 'p'); // 轮播影片用对应的轮播图做封面
   app.innerHTML =
     '<section class="detail-top"><div class="detail-bg"></div><div class="box-width"><div class="detail-main">' +
-    '<div class="detail-poster"><img src="' + U.Art.get(v, 'p') + '" alt="' + esc(v.title) + '"></div>' +
+    '<div class="detail-poster' + (v.cover ? ' is-photo" style="background-image:url(' + cover + ')' : '') + '"><img src="' + cover + '" alt="' + esc(v.title) + '"></div>' +
     '<div class="detail-info"><h1>' + esc(v.title) + '</h1>' +
     '<div class="d-tags"><a href="' + url.show({ type: v.type }) + '">' + esc(t.name) + '</a>' +
     (sub && sub.sub.id !== 53 ? '<a href="' + url.show({ type: v.type, sub: v.sub }) + '">' + esc(sub.sub.name) + '</a>' : '') +
@@ -91,7 +92,7 @@
     '<div class="vgrid grid-s rows2">' + related.map(function (x) { return U.cardHTML(x, { sub: 'actors' }); }).join('') + '</div></div>' +
     '</div>';
 
-  U.$('.detail-bg', app).style.backgroundImage = 'url("' + U.Art.get(v, 'p') + '")';
+  U.$('.detail-bg', app).style.backgroundImage = 'url("' + cover + '")';
 
   /* ---------- 简介折叠 ---------- */
   var intro = U.$('.intro-text', app);
